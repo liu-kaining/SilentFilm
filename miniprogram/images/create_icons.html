@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>生成图标</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .icon { width: 48px; height: 48px; margin: 10px; display: inline-block; }
+        .timeline { background: #FFC107; border-radius: 8px; position: relative; }
+        .timeline::before { content: "📽️"; font-size: 24px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .archive { background: #4CAF50; border-radius: 8px; position: relative; }
+        .archive::before { content: "📁"; font-size: 24px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .timeline-active { background: #E6A800; border-radius: 8px; position: relative; }
+        .timeline-active::before { content: "📽️"; font-size: 24px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .archive-active { background: #388E3C; border-radius: 8px; position: relative; }
+        .archive-active::before { content: "📁"; font-size: 24px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    </style>
+</head>
+<body>
+    <h2>《默片》图标预览</h2>
+    <p>这些是简单的CSS图标，你可以截图保存为PNG文件：</p>
+    
+    <div>
+        <h3>胶片图标</h3>
+        <div class="icon timeline" id="timeline"></div>
+        <div class="icon timeline-active" id="timeline-active"></div>
+    </div>
+    
+    <div>
+        <h3>档案室图标</h3>
+        <div class="icon archive" id="archive"></div>
+        <div class="icon archive-active" id="archive-active"></div>
+    </div>
+    
+    <p>请截图这些图标并保存为对应的PNG文件：</p>
+    <ul>
+        <li>timeline.png</li>
+        <li>timeline-active.png</li>
+        <li>archive.png</li>
+        <li>archive-active.png</li>
+    </ul>
+</body>
+</html>

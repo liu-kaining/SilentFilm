@@ -1,0 +1,215 @@
+/* pages/index/index.wxss */
+
+/* 胶片时间轴样式 - 严格按照设计蓝图 */
+.timeline-container {
+  padding: 40rpx 0;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.timeline-scroll {
+  white-space: nowrap;
+  padding: 0 20rpx;
+}
+
+.frame {
+  display: inline-block;
+  width: 48rpx;
+  height: 64rpx;
+  margin-right: 8rpx;
+  border-radius: 4rpx;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.frame:active {
+  transform: scale(0.95);
+}
+
+/* 严格按照设计蓝图的颜色 */
+.frame-past {
+  background: #e0e0e0;
+  opacity: 0.4;
+}
+
+.frame-recorded {
+  background: #FFF8E1;
+  box-shadow: 0 2rpx 4rpx rgba(255, 248, 225, 0.3);
+}
+
+.frame-today {
+  background: #E3F2FD;
+  border: 2rpx dashed #2196F3;
+  animation: breath 3s ease-in-out infinite;
+}
+
+.frame-future {
+  background: #E3F2FD;
+  opacity: 0.2;
+}
+
+/* 帧内容样式 */
+.frame-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.frame-text {
+  font-size: 16rpx;
+  color: #333;
+  text-align: center;
+  line-height: 1.2;
+  padding: 2rpx;
+  word-break: break-all;
+}
+
+.frame-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 4rpx;
+}
+
+/* 呼吸动画 - 严格按照设计蓝图 */
+@keyframes breath {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.0); }
+  100% { transform: scale(0.95); }
+}
+
+/* 操作区域 */
+.action-area {
+  padding: 40rpx 20rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.action-container {
+  text-align: center;
+}
+
+.action-btn {
+  width: 300rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  border-radius: 40rpx;
+  background: #FFC107;
+  color: #333;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(255, 193, 7, 0.3);
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(255, 193, 7, 0.3);
+}
+
+.recorded-status {
+  padding: 20rpx;
+}
+
+.recorded-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 引导页面样式 - 更符合设计蓝图的极简风格 */
+.guide-container {
+  padding: 40rpx 20rpx;
+}
+
+.guide-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.guide-title {
+  font-size: 48rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  font-weight: 600;
+}
+
+.guide-desc {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 60rpx;
+  line-height: 1.6;
+}
+
+.guide-steps {
+  margin-bottom: 60rpx;
+}
+
+.guide-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.step-number {
+  width: 60rpx;
+  height: 60rpx;
+  background: #FFC107;
+  color: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+
+.step-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.guide-btn {
+  width: 300rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  border-radius: 40rpx;
+  background: #FFC107;
+  color: #333;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(255, 193, 7, 0.3);
+}
+
+/* 状态栏样式 */
+.status-bar {
+  background: #fff;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  text-align: center;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.status-text:last-child {
+  margin-bottom: 0;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: #999;
+  font-size: 28rpx;
+}

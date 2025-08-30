@@ -1,0 +1,33 @@
+<!--pages/success/success.wxml-->
+<view class="success-container">
+  <!-- 成功动画 -->
+  <view class="success-animation">
+    <view class="film-reel">
+      <view class="reel-frame"></view>
+      <view class="reel-frame"></view>
+      <view class="reel-frame"></view>
+      <view class="reel-frame"></view>
+    </view>
+  </view>
+
+  <!-- 成功信息 -->
+  <view class="success-content">
+    <view class="success-title">第 {{frameNumber}} 帧</view>
+    <view class="success-subtitle">已存档</view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-primary" bindtap="onBackToTimeline">
+      返回胶片
+    </button>
+    <button class="btn btn-secondary" bindtap="onViewArchive">
+      查看档案室
+    </button>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="success-tips">
+    <view class="tip-text">这一帧将永远保存在你的生命默片中</view>
+  </view>
+</view>

@@ -1,0 +1,79 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 状态栏 -->
+  <view class="status-bar">
+    <view class="status-text">
+      <text wx:if="{{user}}">你的人生默片 · 第{{user.lived_frames}}帧</text>
+      <text wx:else>一部只属于你的无声电影，正在拍摄</text>
+    </view>
+    <view class="status-text" wx:if="{{user}}">
+      <text>还剩 {{user.current_frames}} 帧</text>
+    </view>
+  </view>
+
+  <!-- 胶片时间轴 -->
+  <view class="timeline-container">
+    <scroll-view class="timeline-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view 
+        wx:for="{{timeline}}" 
+        wx:key="date"
+        class="frame {{item.status === 'recorded' ? 'frame-recorded' : item.status === 'not_recorded' ? 'frame-today' : item.status === 'future' ? 'frame-future' : 'frame-past'}}"
+        data-date="{{item.date}}"
+        data-status="{{item.status}}"
+        bindtap="onFrameTap"
+      >
+        <!-- 已录制的帧显示缩略图或文字预览 -->
+        <view wx:if="{{item.status === 'recorded' && item.text_preview}}" class="frame-content">
+          <text class="frame-text">{{item.text_preview}}</text>
+        </view>
+        <view wx:if="{{item.status === 'recorded' && item.image_preview}}" class="frame-content">
+          <image class="frame-image" src="{{item.image_preview}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 今日操作区 -->
+  <view class="action-area">
+    <view wx:if="{{!todayRecorded}}" class="action-container">
+      <button class="btn btn-primary action-btn" bindtap="onRecordTap">
+        录入一帧
+      </button>
+    </view>
+    <view wx:else class="action-container">
+      <view class="recorded-status">
+        <text class="recorded-text">第{{user.lived_frames}}帧 · 已存档</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户未登录时的引导 -->
+  <view wx:if="{{!user}}" class="guide-container">
+    <view class="guide-card">
+      <view class="guide-title">欢迎来到《默片》</view>
+      <view class="guide-desc">一部只属于你的无声电影，正在拍摄</view>
+      <view class="guide-steps">
+        <view class="guide-step">
+          <text class="step-number">1</text>
+          <text class="step-text">输入你的出生日期</text>
+        </view>
+        <view class="guide-step">
+          <text class="step-number">2</text>
+          <text class="step-text">开始记录每一天</text>
+        </view>
+        <view class="guide-step">
+          <text class="step-number">3</text>
+          <text class="step-text">构建你的生命默片</text>
+        </view>
+      </view>
+      <button class="btn btn-primary guide-btn" bindtap="onStartTap">
+        开始拍摄
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

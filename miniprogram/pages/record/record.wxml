@@ -1,0 +1,62 @@
+<!--pages/record/record.wxml-->
+<view class="container">
+  <!-- 顶部提示 -->
+  <view class="header">
+    <view class="header-title">请为这一帧，留下画面或声音</view>
+  </view>
+
+  <!-- 图片上传区域 -->
+  <view class="upload-section">
+    <view wx:if="{{!imageUrl}}" class="upload-area" bindtap="chooseImage">
+      <view class="upload-icon">+</view>
+      <view class="upload-text">添加图片</view>
+    </view>
+    <view wx:else class="image-preview-container">
+      <image class="image-preview" src="{{imageUrl}}" mode="aspectFill" bindtap="previewImage"></image>
+      <view class="image-actions">
+        <button class="btn btn-secondary btn-sm" bindtap="chooseImage">更换</button>
+        <button class="btn btn-secondary btn-sm" bindtap="removeImage">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字输入区域 -->
+  <view class="input-section">
+    <view class="input-group">
+      <textarea 
+        class="textarea-field" 
+        placeholder="写下今天的画面……（≤200字）"
+        maxlength="200"
+        value="{{text}}"
+        bindinput="onTextInput"
+        auto-height
+      ></textarea>
+      <view class="char-count {{text.length > 150 ? 'warning' : ''}}">
+        剩余：{{200 - text.length}} 字
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button 
+      class="btn btn-primary submit-btn {{canSubmit ? '' : 'btn-disabled'}}" 
+      bindtap="onSubmit"
+      disabled="{{!canSubmit}}"
+    >
+      确认录入
+    </button>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips">
+    <view class="tip-item">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">文字和图片至少填一项</text>
+    </view>
+    <view class="tip-item">
+      <text class="tip-icon">📝</text>
+      <text class="tip-text">提交后不可修改，请仔细确认</text>
+    </view>
+  </view>
+</view>

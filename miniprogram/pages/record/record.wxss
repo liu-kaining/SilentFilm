@@ -1,0 +1,165 @@
+/* pages/record/record.wxss */
+
+/* 头部样式 - 更符合设计蓝图的文案风格 */
+.header {
+  background: #fff;
+  padding: 40rpx 30rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.header-title {
+  font-size: 28rpx;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* 图片上传区域 */
+.upload-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-area {
+  border: 2rpx dashed #e0e0e0;
+  border-radius: 8rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.upload-area:active {
+  border-color: #FFC107;
+  background: #FFF8E1;
+}
+
+.upload-icon {
+  font-size: 80rpx;
+  color: #ccc;
+  margin-bottom: 20rpx;
+  font-weight: 300;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 图片预览 */
+.image-preview-container {
+  position: relative;
+}
+
+.image-preview {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.image-actions {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.btn-sm {
+  padding: 10rpx 20rpx;
+  font-size: 24rpx;
+  border-radius: 6rpx;
+}
+
+/* 输入区域 */
+.input-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.textarea-field {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background: #fff;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.textarea-field:focus {
+  border-color: #FFC107;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.char-count.warning {
+  color: #f44336;
+}
+
+/* 提交区域 */
+.submit-section {
+  background: #fff;
+  padding: 40rpx 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  border-radius: 8rpx;
+  background: #FFC107;
+  color: #333;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(255, 193, 7, 0.3);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(255, 193, 7, 0.3);
+}
+
+.submit-btn.btn-disabled {
+  background: #ccc;
+  color: #999;
+  box-shadow: none;
+}
+
+/* 提示信息 - 更符合设计蓝图的文案风格 */
+.tips {
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 8rpx;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.tip-item:last-child {
+  margin-bottom: 0;
+}
+
+.tip-icon {
+  font-size: 24rpx;
+  margin-right: 10rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}

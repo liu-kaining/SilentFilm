@@ -1,0 +1,97 @@
+<!--pages/archive/archive.wxml-->
+<view class="container">
+  <!-- 档案室头部 -->
+  <view class="archive-header">
+    <view class="archive-title">档案室</view>
+    <view class="archive-subtitle">你的生命默片档案</view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section" wx:if="{{user}}">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-number">{{user.lived_frames}}</view>
+        <view class="stat-label">已录制帧数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-number">{{user.current_frames}}</view>
+        <view class="stat-label">剩余帧数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-number">{{archiveData.total_likes || 0}}</view>
+        <view class="stat-label">获得点赞</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onViewRecords">
+      <view class="menu-icon">📽️</view>
+      <view class="menu-content">
+        <view class="menu-title">查看所有记录</view>
+        <view class="menu-desc">浏览你的生命默片</view>
+      </view>
+      <view class="menu-arrow">></view>
+    </view>
+    
+    <view class="menu-item" bindtap="onAnnualReport">
+      <view class="menu-icon">📊</view>
+      <view class="menu-content">
+        <view class="menu-title">年度报告</view>
+        <view class="menu-desc">查看你的年度总结</view>
+      </view>
+      <view class="menu-arrow">></view>
+    </view>
+    
+    <view class="menu-item" bindtap="onExportData">
+      <view class="menu-icon">📤</view>
+      <view class="menu-content">
+        <view class="menu-title">导出数据</view>
+        <view class="menu-desc">备份你的默片数据</view>
+      </view>
+      <view class="menu-arrow">></view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="recent-section" wx:if="{{recentRecords.length > 0}}">
+    <view class="section-title">最近记录</view>
+    <view class="record-list">
+      <view 
+        wx:for="{{recentRecords}}" 
+        wx:key="record_id"
+        class="record-item"
+        bindtap="onRecordTap"
+        data-record="{{item}}"
+      >
+        <view class="record-date">{{item.date}}</view>
+        <view class="record-content">
+          <view wx:if="{{item.text}}" class="record-text">{{item.text}}</view>
+          <view wx:if="{{item.image_url}}" class="record-image">
+            <image src="{{item.image_url}}" mode="aspectFill"></image>
+          </view>
+        </view>
+        <view class="record-meta">
+          <view class="record-likes" wx:if="{{item.like_count > 0}}">
+            ❤️ {{item.like_count}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!user}}" class="empty-state">
+    <view class="empty-icon">📁</view>
+    <view class="empty-text">请先开始录制你的默片</view>
+    <button class="btn btn-primary" bindtap="onStartRecording">
+      开始录制
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>
