@@ -47,7 +47,7 @@
     }
   },
   "compileType": "miniprogram",
-  "libVersion": "2.19.4",
+  "libVersion": "3.9.3",
   "appid": "wx7db85d0e29d1e8cd",
   "projectname": "默片",
   "condition": {},

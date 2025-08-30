@@ -1,0 +1,123 @@
+version: '3.8'
+
+services:
+  # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: mopian-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: mopian_root_password
+      MYSQL_DATABASE: mopian
+      MYSQL_USER: mopian_user
+      MYSQL_PASSWORD: mopian_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - mopian-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Redis 缓存
+  redis:
+    image: redis:7-alpine
+    container_name: mopian-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - mopian-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # 《默片》后端服务
+  mopian-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mopian-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      # Flask 配置
+      FLASK_ENV: production
+      SECRET_KEY: your-secret-key-change-in-production
+      
+      # 数据库配置
+      DATABASE_URL: mysql+pymysql://mopian_user:mopian_password@mysql:3306/mopian
+      
+      # Redis 配置
+      REDIS_URL: redis://redis:6379/0
+      
+      # 微信小程序配置（需要替换为实际值）
+      WECHAT_APP_ID: your-wechat-appid
+      WECHAT_APP_SECRET: your-wechat-secret
+      
+      # 腾讯云COS配置（需要替换为实际值）
+      COS_SECRET_ID: your-cos-secret-id
+      COS_SECRET_KEY: your-cos-secret-key
+      COS_BUCKET: your-cos-bucket
+      COS_REGION: ap-beijing
+      
+      # 帧系统配置
+      INITIAL_FRAMES: 10000
+      MIN_FRAME_COST: 10
+      MAX_FRAME_COST: 100
+      STREAK_REWARD: 50
+    volumes:
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mopian-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx 反向代理（可选）
+  nginx:
+    image: nginx:alpine
+    container_name: mopian-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - mopian-backend
+    networks:
+      - mopian-network
+    profiles:
+      - production
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  mopian-network:
+    driver: bridge

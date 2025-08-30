@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  # MySQL 数据库（开发环境）
+  mysql-dev:
+    image: mysql:8.0
+    container_name: mopian-mysql-dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: dev_password
+      MYSQL_DATABASE: mopian_dev
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: dev_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+      - ./migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - mopian-dev-network
+
+  # Redis 缓存（开发环境）
+  redis-dev:
+    image: redis:7-alpine
+    container_name: mopian-redis-dev
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_dev_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - mopian-dev-network
+
+  # 《默片》后端服务（开发环境）
+  mopian-backend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: mopian-backend-dev
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      # Flask 配置
+      FLASK_ENV: development
+      FLASK_DEBUG: 1
+      SECRET_KEY: dev-secret-key
+      
+      # 数据库配置
+      DATABASE_URL: mysql+pymysql://dev_user:dev_password@mysql-dev:3306/mopian_dev
+      
+      # Redis 配置
+      REDIS_URL: redis://redis-dev:6379/0
+      
+      # 微信小程序配置（开发环境）
+      WECHAT_APP_ID: test_app_id
+      WECHAT_APP_SECRET: test_app_secret
+      
+      # 腾讯云COS配置（开发环境）
+      COS_SECRET_ID: test_secret_id
+      COS_SECRET_KEY: test_secret_key
+      COS_BUCKET: silentfilm-test
+      COS_REGION: ap-beijing
+      
+      # 帧系统配置
+      INITIAL_FRAMES: 10000
+      MIN_FRAME_COST: 10
+      MAX_FRAME_COST: 100
+      STREAK_REWARD: 50
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    depends_on:
+      - mysql-dev
+      - redis-dev
+    networks:
+      - mopian-dev-network
+    command: ["python", "run.py"]
+
+volumes:
+  mysql_dev_data:
+    driver: local
+  redis_dev_data:
+    driver: local
+
+networks:
+  mopian-dev-network:
+    driver: bridge
